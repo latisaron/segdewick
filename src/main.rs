@@ -1,0 +1,23 @@
+mod chapter_one;
+
+use chapter_one::{};
+
+use crate::chapter_one::ex_1_1_12;
+use crate::chapter_one::ex_1_1_11;
+use crate::chapter_one::ex_1_1_13;
+use crate::chapter_one::ex_1_1_14;
+use crate::chapter_one::ex_1_1_20;
+use crate::chapter_one::ex_1_1_21;
+
+fn main() {
+    // one();
+    // two();
+    // three();
+    // four();
+    // ex_1_1_11::sol();
+    // ex_1_1_12::sol();
+    // ex_1_1_13::tranpose_sol();
+    // ex_1_1_14::sol();
+    // ex_1_1_20::sol();
+    ex_1_1_21::sol();
+}
