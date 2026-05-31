@@ -8,6 +8,7 @@ use crate::chapter_one::ex_1_1_13;
 use crate::chapter_one::ex_1_1_14;
 use crate::chapter_one::ex_1_1_20;
 use crate::chapter_one::ex_1_1_21;
+use crate::chapter_one::ex_1_1_22;
 
 fn main() {
     // one();
@@ -19,5 +20,6 @@ fn main() {
     // ex_1_1_13::tranpose_sol();
     // ex_1_1_14::sol();
     // ex_1_1_20::sol();
-    ex_1_1_21::sol();
+    // ex_1_1_21::sol();
+    ex_1_1_22::sol();
 }
