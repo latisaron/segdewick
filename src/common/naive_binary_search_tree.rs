@@ -54,7 +54,7 @@ impl Node {
     pub fn find_item(&self, value: i32) -> bool {
         if self.value == value {
             return true
-        } else if value >= self.value {
+        } else if value > self.value {
             if let Some(right_node) = self.right_child.clone() {
                 return right_node.borrow().find_item(value);
             }
