@@ -49,9 +49,11 @@ pub fn cache_line_optimized_sol() {
     let left_pivot = 0;
     let right_pivot = ary.len();
     insert_into_nbst(&mut nbst, &ary, left_pivot, right_pivot);
+    println!("{:?}", nbst.traverse_in_order());
 
-    let mut optimized_ary = nbst.traverse_bfs();
+    let mut optimized_ary = nbst.traverse_bfs_complete();
     optimized_ary.insert(0, 0);
+    println!("{:?}", optimized_ary);
 
     let mut index = 1;
     loop {

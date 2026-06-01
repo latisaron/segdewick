@@ -76,7 +76,7 @@ impl NaiveBinarySearchTree {
     pub fn insert(&mut self, value: i32) {
         if let Some(mut current_node) = self.root.clone() {
             loop {
-                if current_node.borrow().value >= value {
+                if current_node.borrow().value > value {
                     if current_node.borrow().left_child.is_some() {
                         let next = current_node.borrow().left_child.as_ref().unwrap().clone();
                         current_node = next;
@@ -144,13 +144,38 @@ impl NaiveBinarySearchTree {
                 buf.push(item.borrow().value);
                 if let Some(left_node) = item.borrow().left_child.clone() {
                     queue.push_back(left_node);
-                }
+                } 
                 if let Some(right_node) = item.borrow().right_child.clone() {
                     queue.push_back(right_node);
                 }
             }
         }
         return buf;
+    }
+
+    pub fn traverse_bfs_complete(&self) -> Vec<i32> {
+        let mut buf: Vec<i32> = Vec::new();
+        let mut queue = VecDeque::<Option<Rc<RefCell<Node>>>>::new();
+        if let Some(root_node) = self.root.clone() {
+            queue.push_back(Some(root_node));
+            while queue.iter().any(|n| n.is_some()) {
+                if let Some(item) = queue.pop_front() {
+                    match item {
+                        None => {
+                            buf.push(i32::MIN);
+                            queue.push_back(None);
+                            queue.push_back(None);
+                        }
+                        Some(node) => {
+                            buf.push(node.borrow().value);
+                            queue.push_back(node.borrow().left_child.clone());
+                            queue.push_back(node.borrow().right_child.clone());
+                        }
+                    }
+                }
+            }
+        }
+        buf
     }
 
     pub fn find_item(&self, value: i32) -> bool {
