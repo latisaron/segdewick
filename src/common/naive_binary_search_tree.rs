@@ -1,4 +1,5 @@
 use std::cell::RefCell;
+use std::collections::VecDeque;
 use std::rc::{Rc, Weak};
 pub struct NaiveBinarySearchTree {
     root: Option<Rc<RefCell<Node>>>,
@@ -21,32 +22,32 @@ impl Node {
         }
     }
 
-    pub fn traverse_one(&self, buf: &mut Vec<i32>) {
+    pub fn traverse_pre_order(&self, buf: &mut Vec<i32>) {
         buf.push(self.value);
         if let Some(left_node) = self.left_child.clone() {
-            left_node.borrow().traverse_one(buf);
+            left_node.borrow().traverse_pre_order(buf);
         }
         if let Some(right_node) = self.right_child.clone() {
-            right_node.borrow().traverse_one(buf);
+            right_node.borrow().traverse_pre_order(buf);
         }
     }
 
-    pub fn traverse_two(&self, buf: &mut Vec<i32>) {
+    pub fn traverse_in_order(&self, buf: &mut Vec<i32>) {
         if let Some(left_node) = self.left_child.clone() {
-            left_node.borrow().traverse_two(buf);
+            left_node.borrow().traverse_in_order(buf);
         }
         buf.push(self.value);
         if let Some(right_node) = self.right_child.clone() {
-            right_node.borrow().traverse_two(buf);
+            right_node.borrow().traverse_in_order(buf);
         }
     }
 
-    pub fn traverse_three(&self, buf: &mut Vec<i32>) {
+    pub fn traverse_post_order(&self, buf: &mut Vec<i32>) {
         if let Some(left_node) = self.left_child.clone() {
-            left_node.borrow().traverse_three(buf);
+            left_node.borrow().traverse_post_order(buf);
         }
         if let Some(right_node) = self.right_child.clone() {
-            right_node.borrow().traverse_three(buf);
+            right_node.borrow().traverse_post_order(buf);
         }
         buf.push(self.value);
     }
@@ -110,28 +111,46 @@ impl NaiveBinarySearchTree {
         }
     }
 
-    pub fn traverse_one(&self) -> Vec<i32> {
+    pub fn traverse_pre_order(&self) -> Vec<i32> {
         let mut ary = Vec::<i32>::new();
         if let Some(current_node) = self.root.clone() {
-            current_node.borrow().traverse_one(&mut ary);
+            current_node.borrow().traverse_pre_order(&mut ary);
         }
         return ary;
     }
 
-    pub fn traverse_two(&self) -> Vec<i32> {
+    pub fn traverse_in_order(&self) -> Vec<i32> {
         let mut ary = Vec::<i32>::new();
         if let Some(current_node) = self.root.clone() {
-            current_node.borrow().traverse_two(&mut ary);
+            current_node.borrow().traverse_in_order(&mut ary);
         }
         return ary;
     }
 
-    pub fn traverse_three(&self) -> Vec<i32> {
+    pub fn traverse_post_order(&self) -> Vec<i32> {
         let mut ary = Vec::<i32>::new();
         if let Some(current_node) = self.root.clone() {
-            current_node.borrow().traverse_three(&mut ary);
+            current_node.borrow().traverse_post_order(&mut ary);
         }
         return ary;
+    }
+
+    pub fn traverse_bfs(&self) -> Vec<i32> {
+        let mut buf: Vec::<i32> = Vec::<i32>::new();
+        let mut queue = VecDeque::<Rc<RefCell<Node>>>::new();
+        if let Some(root_node) = self.root.clone() {
+            queue.push_back(root_node);
+            while let Some(item) = queue.pop_front() {
+                buf.push(item.borrow().value);
+                if let Some(left_node) = item.borrow().left_child.clone() {
+                    queue.push_back(left_node);
+                }
+                if let Some(right_node) = item.borrow().right_child.clone() {
+                    queue.push_back(right_node);
+                }
+            }
+        }
+        return buf;
     }
 
     pub fn find_item(&self, value: i32) -> bool {
@@ -152,9 +171,9 @@ fn create_tree() -> NaiveBinarySearchTree {
 }
 
 #[test]
-pub fn traverse_one_test() {
+pub fn traverse_pre_order_test() {
     let nbst = create_tree();
-    let ary = nbst.traverse_one();
+    let ary = nbst.traverse_pre_order();
     let ref_ary = [5, 3, 2, 1, 8, 6, 7, 9];
     for index in 0..ary.len() {
         assert!(ary[index] == ref_ary[index]);
@@ -163,9 +182,9 @@ pub fn traverse_one_test() {
 }
 
 #[test]
-pub fn traverse_two_test() {
+pub fn traverse_in_order_test() {
     let nbst = create_tree();
-    let ary = nbst.traverse_two();
+    let ary = nbst.traverse_in_order();
     let ref_ary =  [1, 2, 3, 5, 6, 7, 8, 9];
     for index in 0..ary.len() {
         assert!(ary[index] == ref_ary[index]);
@@ -173,9 +192,9 @@ pub fn traverse_two_test() {
 }
 
 #[test]
-pub fn traverse_three_test() {
+pub fn traverse_post_order_test() {
     let nbst = create_tree();
-    let ary = nbst.traverse_three();
+    let ary = nbst.traverse_post_order();
     let ref_ary =  [1, 2, 3, 7, 6, 9, 8, 5];
     for index in 0..ary.len() {
         assert!(ary[index] == ref_ary[index]);
