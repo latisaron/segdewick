@@ -50,6 +50,21 @@ impl Node {
         }
         buf.push(self.value);
     }
+
+    pub fn find_item(&self, value: i32) -> bool {
+        if self.value == value {
+            return true
+        } else if value >= self.value {
+            if let Some(right_node) = self.right_child.clone() {
+                return right_node.borrow().find_item(value);
+            }
+        } else {
+            if let Some(left_node) = self.left_child.clone() {
+                return left_node.borrow().find_item(value);
+            }
+        }
+        false
+    }
 }
 
 impl NaiveBinarySearchTree {
@@ -118,6 +133,13 @@ impl NaiveBinarySearchTree {
         }
         return ary;
     }
+
+    pub fn find_item(&self, value: i32) -> bool {
+        if let Some(current_node) = self.root.clone() {
+            return current_node.borrow().find_item(value);
+        }
+        false
+    }
 }
 
 fn create_tree() -> NaiveBinarySearchTree {
@@ -158,4 +180,15 @@ pub fn traverse_three_test() {
     for index in 0..ary.len() {
         assert!(ary[index] == ref_ary[index]);
     }
+}
+#[test]
+pub fn find_item_true() {
+    let nbst = create_tree();
+    assert!(nbst.find_item(5));
+}
+
+#[test]
+pub fn find_item_false() {
+    let nbst = create_tree();
+    assert!(!nbst.find_item(1337));
 }
