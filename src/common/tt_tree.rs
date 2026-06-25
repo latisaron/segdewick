@@ -52,7 +52,7 @@ where
     }
 }
 
-pub struct TTTree<T>
+pub struct BTree<T>
 where
     T: Ord,
     T: PartialOrd,
@@ -64,7 +64,7 @@ where
     k: usize,
 }
 
-impl<T> TTTree<T>
+impl<T> BTree<T>
 where
     T: Ord,
     T: PartialOrd,
@@ -228,7 +228,7 @@ mod tests {
     // inserts values and checks the root looks right
     #[test]
     fn test_single_insert() {
-        let mut tree = TTTree::new(2);
+        let mut tree = BTree::new(2);
         tree.insert(1);
         let root = tree.root.unwrap();
         assert_eq!(collect_values(&root), vec![1]);
@@ -236,7 +236,7 @@ mod tests {
 
     #[test]
     fn test_two_inserts_no_split() {
-        let mut tree = TTTree::new(2);
+        let mut tree = BTree::new(2);
         tree.insert(1);
         tree.insert(2);
         let root = tree.root.unwrap();
@@ -246,7 +246,7 @@ mod tests {
     // k=2 means full at 3 values, so inserting 3 should trigger a split
     #[test]
     fn test_split_creates_new_root() {
-        let mut tree = TTTree::new(2);
+        let mut tree = BTree::new(2);
         tree.insert(1);
         tree.insert(2);
         tree.insert(3);
@@ -259,7 +259,7 @@ mod tests {
 
     #[test]
     fn test_insert_into_existing_leaf() {
-        let mut tree = TTTree::new(2);
+        let mut tree = BTree::new(2);
         tree.insert(1);
         tree.insert(3);
         tree.insert(2); // goes into root which already has [1,3], triggers split
@@ -269,7 +269,7 @@ mod tests {
 
     #[test]
     fn test_larger_sequence() {
-        let mut tree = TTTree::new(2);
+        let mut tree = BTree::new(2);
         for i in [5, 3, 7, 1, 4, 6, 8] {
             tree.insert(i);
         }
@@ -281,7 +281,7 @@ mod tests {
     // check parent pointers are set correctly after a split
     #[test]
     fn test_parent_pointers_after_split() {
-        let mut tree = TTTree::new(2);
+        let mut tree = BTree::new(2);
         tree.insert(1);
         tree.insert(2);
         tree.insert(3);
@@ -295,7 +295,7 @@ mod tests {
     // inserting sorted sequence stresses right-spine splits
     #[test]
     fn test_sorted_inserts() {
-        let mut tree = TTTree::new(2);
+        let mut tree = BTree::new(2);
         for i in 0..10 {
             tree.insert(i);
         }
@@ -305,7 +305,7 @@ mod tests {
     // inserting reverse sorted stresses left-spine splits
     #[test]
     fn test_reverse_sorted_inserts() {
-        let mut tree = TTTree::new(2);
+        let mut tree = BTree::new(2);
         for i in (0..10).rev() {
             tree.insert(i);
         }
@@ -314,7 +314,7 @@ mod tests {
 
     #[test]
     fn test_children_count_after_split() {
-        let mut tree = TTTree::new(2);
+        let mut tree = BTree::new(2);
         tree.insert(1);
         tree.insert(2);
         tree.insert(3);
@@ -322,4 +322,26 @@ mod tests {
         // root should have exactly 2 children after one split
         assert_eq!(root.borrow().children.len(), 2);
     }
+}
+
+#[test]
+fn test_k3_parent_pointers_after_split() {
+    let mut tree = BTree::new(3);
+    for i in [1, 2, 3, 4, 5, 6] {
+        tree.insert(i);
+    }
+    let root = tree.root.unwrap();
+    for child in root.borrow().children.iter() {
+        let parent = child.borrow().parent.clone().unwrap().upgrade().unwrap();
+        assert!(Rc::ptr_eq(&parent, &root));
+    }
+}
+
+#[test]
+fn test_k3_sorted_inserts() {
+    let mut tree = BTree::new(3);
+    for i in 0..20 {
+        tree.insert(i);
+    }
+    assert!(tree.root.is_some());
 }
