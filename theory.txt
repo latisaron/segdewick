@@ -1,0 +1,107 @@
+1. two-bag
+
+in comparison-only time (so only by using comparison without abstracting data through a hash)
+
+this isn't solvable in O(n), only O(n log n)
+
+it's done by a 
+
+for loop  + binary search
+
+2. three-bag
+
+same as above, for loop + for loop + binary search => O(n^2 log n)
+
+3. UF
+
+represent the sites as an array N elements => N elements in ary
+
+a. quick-find (no graph)
+once things get connected, then all values of site A get converted to site B
+
+b. quick-union (graph but weak in worst-case)
+once things get connected, the root of site A becomes the root of site B
+this doesn't relay the information correctly of direct connections
+
+c. weighted quick union (way way faster, 
+once things get connected, the root of site A either becomes the root of site B, or otherwise, BASED on how big the tree is
+
+4. dumb sort
+
+find smallest item, but it in the beginning
+
+5. insertion sort
+
+works well with already in-order arrays
+
+kinda goes backwards, like you go from i to 0, and if items are bigger than current, we move them to the right (doing a switch)
+can be sped up by doing whole memory transfers instead of 1-by-1
+
+6. shell short
+
+its a faster insertion sort because  you split apart the array in multiple H-levels like
+
+9 8 7 6 5 4 3 2 1
+
+h = 4
+
+9 - - - 5 - - - 1
+- 8 - - - 4 - - -
+- - 7 - - - 3 - -
+- - - 6 - - - 2 -
+
+=>
+
+1 - - - 5 - - - 9
+- 4 - - - 8 - - -
+- - 3 - - - 7 - -
+- - - 2 - - - 6 -
+
+=>
+
+h = 1
+
+1 2 3 4 5 6 7 8 9
+
+basically by sorting by a larger step, you allow the array to become h-sorted, which in fact speeds insertion sort a lot
+
+7. merge sort
+
+it's quite pretty, you divide in half, sort them, and then do merges between the halves
+
+you can do it top-bottom or bottom-top
+
+8. quick sort
+
+you choose a pivot
+everything to its left is smaller
+everything to its right is bigger
+this way we find the correct position for all items
+
+a caveat is when the array contains multiple items that are equal
+
+which can then be solved by a 3-step quicksort (Dijkstra)
+
+9. priority queue
+
+built by a max/ min heap
+you need to achieve a complete tree
+a complete tree just follows the rule of going left to right
+
+IT CAN BE REPRESENTED AS AN ARRAY which is fucking awesome
+
+insert is quite easy, because you just compare with its parent as see if its bigger
+remove is jsut as easy, but you need 2 compares instead of 1
+
+10. HEAPSORT
+
+it's quite cool actually
+
+you first build the heap in nlogn time (max heap)
+
+and then after that, you take the biggest element and put it to the last position N, switching it with the latest element, which is in theory for SUURE smaller
+then you sink (reorder it going down instead of bubble up) and you keep doing until N is 1
+kinda like an insert
+
+
+segdewick pg 355

@@ -23,5 +23,6 @@ fn main() {
     // ex_1_1_14::sol();
     // ex_1_1_20::sol();
     // ex_1_1_21::sol();
-    ex_1_1_22::cache_line_optimized_sol();
+    // ex_1_1_22::cache_line_optimized_sol();
+    println!("{} and {}", 1/2, 2/2);
 }
